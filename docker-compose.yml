@@ -1,0 +1,51 @@
+services:
+  pip-env:
+    build:
+      context: .
+      dockerfile: docker/pip-env/Dockerfile
+    volumes:
+      - .:/workspace
+      - /Users/sebas/git/t-bt-2025-benchmarkingSparseInertialPoseEstimation-SebastianHubold/data:/data:rw
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+
+  vis-env:
+    build:
+      context: .
+      dockerfile: docker/vis-env/Dockerfile
+    volumes:
+      - .:/workspace
+      - /Users/sebas/git/t-bt-2025-benchmarkingSparseInertialPoseEstimation-SebastianHubold/data:/data:rw
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+
+  mocap:
+    build:
+      context: .
+      dockerfile: docker/mocap/Dockerfile
+    platform: linux/amd64
+    container_name: mocap
+    image: mocap
+    environment:
+      # X11 display setup (Mac: host.docker.internal:0, Linux: $DISPLAY)i
+      - DISPLAY=${DISPLAY:-host.docker.internal:0}
+      # Optional: avoid Qt/X11 crashes
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - .:/workspace
+      - /Users/sebas/git/t-bt-2025-benchmarkingSparseInertialPoseEstimation-SebastianHubold/data:/data:rw
+    working_dir: /workspace
+    # Uncomment the following block only on Linux hosts with NVIDIA GPUs and the NVIDIA Container Toolkit installed
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: ${GPU_DRIVER:-}
+    #           capabilities: [gpu]
+    tty: true
+    stdin_open: true
+    user: root

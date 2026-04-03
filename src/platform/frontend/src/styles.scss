@@ -1,0 +1,52 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+    --primary: #000000;
+    --secondary: #FFFFFF;
+    --tertiary: #5a5a5a;
+    --accent: #215CAF;
+    
+    --header-height: 5rem;
+    --footer-height: 4rem;
+    --media-screen-max: 767px;
+    --media-screen-min: var(--media-screen-max)+1px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--secondary);
+    overscroll-behavior-y: none;
+}
+
+html, body {
+  margin: 0;
+}
+
+@media screen and (min-width: var(--media---media-screen-min)) {
+    h1 {
+        font-size: 4rem; /* 1rem = 16px */
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3,h4,h5,h6 {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: var(--media-screen-max)) {
+    h1 {
+        font-size: 2.5rem; /* 1rem = 16px */
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3,h4,h5,h6 {
+        font-size: 1rem;
+    }
+}
+
+

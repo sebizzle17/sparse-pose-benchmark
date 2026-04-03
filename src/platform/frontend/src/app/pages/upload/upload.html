@@ -1,0 +1,307 @@
+@if (showNewSubmissionForm) {
+  <h1>Submissions</h1>
+
+  <table class="submission-info-table submissions-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>ID</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if(submissions) {
+          @for(sub of submissions; track sub.id) {
+              <tr>
+                  <td>{{ sub.display_name }}</td>
+                  <td>{{ sub.id }}</td>
+                  <td>{{ sub.status }}</td>
+                  <td>
+                    <div class="action-buttons">
+                      @if(sub.status === 'uncompleted') {
+                        <button (click)="continue(sub)">Continue</button>
+                        <button (click)="delete(sub)">Delete</button>
+                      }
+                      @else if(sub.status === 'published') {
+                        <button (click)="view(sub)">View</button>
+                        <button (click)="copyLink(sub)">Copy Link</button>
+                        <button (click)="delete(sub)">Delete</button>
+                      }
+                    </div>
+                  </td>
+              </tr>
+          }
+      }
+      @else{
+          <p>No submissions made yet.</p>
+      }
+      
+    </tbody>
+  </table>
+
+  <h1>Create new submission</h1>
+  <div class="warning-box">
+    <p><strong>Note:</strong> The following information will <u>not</u> be published yet. This information will be saved in your account for a future submission, the data upload follows after this step and can be done later.</p>
+  </div>
+
+  <form #uploadForm="ngForm" (ngSubmit)="submit()">
+    <!-- Method Description -->
+    <fieldset>
+      <legend>Method</legend>
+
+      <label>
+        Short Method Name:
+        <input type="text" name="shortName" [(ngModel)]="shortName" required #shortNameRef="ngModel" />
+        <div *ngIf="shortNameRef.invalid && shortNameRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Version (optional):
+        <input type="text" name="version" [(ngModel)]="version" />
+      </label>
+      <br /> 
+      <span><i>Preview of Public Name: {{ getSubmissionNamePreview() }}</i></span>
+      <br />
+
+      <label>
+        Full Method Name:
+        <input type="text" name="fullName" [(ngModel)]="fullName" required #fullNameRef="ngModel" />
+        <div *ngIf="fullNameRef.invalid && fullNameRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Contact Email:
+        <input type="email" name="contactEmail" [(ngModel)]="contactEmail" required #contactEmailRef="ngModel" />
+        <div *ngIf="contactEmailRef.invalid && contactEmailRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Description:
+        <textarea name="methodDescription" [(ngModel)]="description" required #descriptionRef="ngModel"></textarea>
+        <div *ngIf="descriptionRef.invalid && descriptionRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Hardware:
+        <textarea name="hardware" [(ngModel)]="hardware" required #hardwareRef="ngModel"></textarea>
+        <div *ngIf="hardwareRef.invalid && hardwareRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Parameters:
+        <textarea name="parameters" [(ngModel)]="parameters" required #parametersRef="ngModel"></textarea>
+        <div *ngIf="parametersRef.invalid && parametersRef.touched">Required</div>
+      </label>
+      <br />
+
+      <div class="form-row availability-row">
+        <span class="form-label">Availability:</span>
+
+        <div class="availability-options">
+          <label>
+            <input
+              type="radio"
+              id="notAvailable"
+              name="availability"
+              value="not_available"
+              [(ngModel)]="availability"
+              required
+              #availabilityRef="ngModel"
+            />
+            <span>Not available</span>
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              id="binary"
+              name="availability"
+              value="binary"
+              [(ngModel)]="availability"
+              required
+            />
+            <span>Binary with download link</span>
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              id="openSource"
+              name="availability"
+              value="open_source"
+              [(ngModel)]="availability"
+              required
+            />
+            <span>Open source with link</span>
+          </label>
+
+          <div class="validation-error" *ngIf="availabilityRef.invalid && availabilityRef.touched">
+            Required
+          </div>
+        </div>
+      </div>
+      <div *ngIf="availability === 'binary' || availability === 'open_source'">
+        <label>
+          Public Link:
+          <input type="url" name="availabilityUrl" [(ngModel)]="availabilityUrl" required #availabilityUrlRef="ngModel" />
+          <div *ngIf="availabilityUrlRef.invalid && availabilityUrlRef.touched">Required</div>
+        </label>
+      </div>
+    </fieldset>
+
+    <!-- Related Publication -->
+    <fieldset>
+      <legend>Related Publication</legend>
+
+      <label>
+        Title:
+        <input type="text" name="pubTitle" [(ngModel)]="pubTitle" required #pubTitleRef="ngModel" />
+        <div *ngIf="pubTitleRef.invalid && pubTitleRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Authors (comma separated):
+        <textarea name="pubAuthors" [(ngModel)]="pubAuthors" required #pubAuthorsRef="ngModel"></textarea>
+        <div *ngIf="pubAuthorsRef.invalid && pubAuthorsRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Venue:
+        <input type="text" name="pubVenue" [(ngModel)]="pubVenue" required #pubVenueRef="ngModel" />
+        <div *ngIf="pubVenueRef.invalid && pubVenueRef.touched">Required</div>
+      </label>
+      <br />
+
+      <label>
+        Publication URL:
+        <input type="url" name="pubUrl" [(ngModel)]="pubUrl" required #pubUrlRef="ngModel" />
+        <div *ngIf="pubUrlRef.invalid && pubUrlRef.touched">Required</div>
+      </label>
+    </fieldset>
+
+    <br />
+    <button type="submit" [disabled]="!uploadForm.form.valid || (availability !== 'not_available' && !availabilityUrl)">Save Submission</button>
+  </form>
+}
+
+@else {
+  <h1>Continue Submission</h1>
+  @if (getExistingSubmissionDetails(); as sub) {
+    <section class="submission-info-wrapper">
+      <table class="submission-info-table">
+        <tbody>
+          <tr>
+            <th>Public Name</th>
+            <td><strong>{{ sub.display_name }}</strong></td>
+          </tr>
+          <tr>
+            <th>Full Method Name</th>
+            <td>{{ sub.full_name }}</td>
+          </tr>
+          <tr>
+            <th>Publication Title</th>
+            <td>{{ sub.pub_title }}</td>
+          </tr>
+          <tr>
+            <th>Authors</th>
+            <td>{{ sub.pub_authors }}</td>
+          </tr>
+          <tr>
+            <th>Venue</th>
+            <td>{{ sub.pub_venue }}</td>
+          </tr>
+          <tr>
+            <th>Publication URL</th>
+            <td><a [href]="sub.pub_url" target="_blank" rel="noopener noreferrer">{{ sub.pub_url }}</a></td>
+          </tr>
+          <tr>
+            <th>Description</th>
+            <td>{{ sub.description }}</td>
+          </tr>
+          <tr>
+            <th>Hardware</th>
+            <td>{{ sub.hardware }}</td>
+          </tr>
+          <tr>
+            <th>Parameters</th>
+            <td>{{ sub.parameters }}</td>
+          </tr>
+          <tr>
+            <th>Availability</th>
+            <td>{{ sub.availability }}</td>
+          </tr>
+          @if (sub.availability_url) {
+            <tr>
+              <th>Availability URL</th>
+              <td><a [href]="sub.availability_url" target="_blank" rel="noopener noreferrer">{{ sub.availability_url }}</a></td>
+            </tr>
+          }
+          <tr>
+            <th>Contact Email</th>
+            <td>{{ sub.contact_email }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Download</h2>
+      <div>Please download and evaluate your methods according to this page: <a routerLink="/download" routerLinkActive="active">Download</a>. 
+        <p>After you have evaluated your method and got your results, please continue here.</p>
+        <p>We want to remind you, that only one model is allowed. For that reason we want you to upload your weights and a link to a git-submission for transparency.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Config</h2>
+      <div class="config-options">
+        <label class="checkbox-label">
+          <input type="checkbox" name="eval_tran" [(ngModel)]="config.eval_tran" />
+          Evaluate Translation
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Upload your results</h2>
+      <p>You can upload one file per dataset (each file contains all sequences for that dataset).</p>
+
+      @if (!isEvaluating) {
+        <div class="dataset-uploads">
+          @for (d of datasets; track d.name) {
+            <div class="dataset-upload-row">
+              <div class="dataset-name">{{ d.label }}</div>
+
+              <label class="file-picker">
+                <input
+                  type="file"
+                  class="file-input"
+                  accept=".pt"
+                  (change)="onDatasetFileSelected(d.name, $event)"
+                />
+                <span class="file-button">Choose file</span>
+              </label>
+
+              <div class="file-name">
+                {{ selectedFiles ? selectedFiles[d.name]?.name : 'No file selected' }}
+              </div>
+            </div>
+          }
+        </div>
+        <button (click)="uploadAll()" [disabled]="!hasAnyFileSelected()">Upload selected files</button>
+      }
+      @if (isEvaluating) {
+        <div class="spinner"></div>
+        <p>The results will be shown when the evaluation is finished. The finished evaluation can also then be seen under 'Upload'. This page can be closed if necessary.</p>
+      }
+    </section>
+  }
+}

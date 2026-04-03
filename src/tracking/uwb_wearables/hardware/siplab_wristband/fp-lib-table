@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "siplab_wristband")(type "KiCad")(uri "${KIPRJMOD}/siplab_wristband.pretty")(options "")(descr ""))
+  (lib (name "siplab")(type "KiCad")(uri "/home/rayan/repos/UltraWeirdBand/DWM1000_adaptor/siplab.pretty")(options "")(descr ""))
+)

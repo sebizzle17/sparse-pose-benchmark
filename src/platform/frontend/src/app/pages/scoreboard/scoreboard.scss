@@ -1,0 +1,182 @@
+.dataset-button-group {
+  display: inline-flex;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  margin-bottom: 1rem;
+  background-color: #fafafa;
+
+  button {
+    font-weight: 600;
+    padding: 0.5rem 1.1rem;
+    border: none;
+    background-color: transparent;
+    color: #374151;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &.active {
+      background-color: #2563eb;
+      color: white;
+    }
+
+    &:not(.active):hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+  }
+}
+
+/* ---------- Scoreboard title ---------- */
+
+h1 {
+  font-size: 2.2rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+  background: linear-gradient(
+    90deg,
+    #1f2937,
+    #374151
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+
+  //  SCOREBOARD TABLE – VISUAL DESIGN
+
+.scoreboard-table {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Method column ---------- */
+
+.method-col {
+  text-align: center;
+}
+
+.method-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.65rem 0.75rem;
+  white-space: nowrap;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Method column background */
+.scoreboard-table tbody td.method-name {
+  background-color: rgba(0, 0, 0, 0.025);
+  border-right: 2px solid rgba(0, 0, 0, 0.12);
+}
+
+.method-name a {
+  text-decoration: none;
+  color: #2a2a2a;
+}
+
+.method-name a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Group headers ---------- */
+
+.group-header th {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* Method header styling */
+.group-header .method-col {
+  background: linear-gradient(
+    180deg,
+    rgba(120, 120, 120, 0.18),
+    rgba(120, 120, 120, 0.06)
+  );
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  padding: 0.75rem 1rem;
+  border-right: 2px solid rgba(0, 0, 0, 0.15);
+}
+
+/* Visual gaps between category headers */
+.group.pose {
+  background: linear-gradient(180deg, rgba(80,120,255,0.18), rgba(80,120,255,0.05));
+  border-right: 6px solid transparent;
+}
+
+.group.physical {
+  background: linear-gradient(180deg, rgba(60,180,120,0.20), rgba(60,180,120,0.06));
+  border-right: 6px solid transparent;
+}
+
+.group.translation {
+  background: linear-gradient(180deg, rgba(255,170,60,0.22), rgba(255,170,60,0.08));
+}
+
+/* ---------- Metric header row ---------- */
+
+/* Extra spacing between metric groups in header (metric-header has no "Method" th) */
+.metric-header th:nth-child(3),
+.metric-header th:nth-child(8) {
+  padding-right: 1rem;
+}
+
+.metric-header th {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 0.4rem;
+  line-height: 1.2;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Metric cells ---------- */
+
+/* Vertical separators between metric groups (row includes Method td as first child) */
+.scoreboard-table tbody tr > td:nth-child(4),
+.scoreboard-table tbody tr > td:nth-child(9) {
+  border-right: 2px solid rgba(0, 0, 0, 0.15);
+  padding-right: 0.75rem;
+}
+
+.metric-cell {
+  text-align: center;
+  padding: 0.45rem 0.35rem;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.15s ease;
+}
+
+.metric-cell.col-min {
+  outline: 2px solid #166534; /* dark green */
+  outline-offset: -2px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+/* ---------- Row interactions ---------- */
+
+.scoreboard-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+.scoreboard-table tbody tr:hover {
+  background-color: rgba(0, 0, 0, 0.035);
+}
+
+/* ---------- subtle rounding ---------- */
+
+.scoreboard-table thead tr:first-child th:first-child {
+  border-top-left-radius: 8px;
+}
+
+.scoreboard-table thead tr:first-child th:last-child {
+  border-top-right-radius: 8px;
+}

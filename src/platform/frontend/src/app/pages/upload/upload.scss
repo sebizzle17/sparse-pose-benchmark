@@ -1,0 +1,379 @@
+.spinner {
+  border: 4px solid #f3f3f3; /* light grey */
+  border-top: 4px solid #3498db; /* blue */
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 1s linear infinite;
+  margin: 10px auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ---------- Graph grid / cards ---------- */
+
+.graphs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.graph-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 4px 10px rgba(0, 0, 0, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.graph-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.06),
+    0 10px 22px rgba(0, 0, 0, 0.08);
+}
+
+.graph-card h3 {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.plot {
+  width: 100%;
+  max-height: 300px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* ---------- Submission info table (card style) ---------- */
+
+.submission-info-wrapper {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.submission-info-table {
+  width: 100%;
+  max-width: 900px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.95rem;
+}
+
+.submission-info-table th {
+  text-align: right;
+  font-weight: 700;
+  padding: 0.55rem 0.85rem;
+  white-space: nowrap;
+  color: #374151;
+  background-color: rgba(0, 0, 0, 0.035);
+  border-right: 2px solid rgba(0, 0, 0, 0.12);
+  vertical-align: top;
+
+  width: 200px;
+  max-width: 200px;
+}
+
+.submission-info-table td {
+  width: auto;
+  word-break: break-word;
+}
+
+.submission-info-table td {
+  padding: 0.55rem 0.85rem;
+  line-height: 1.45;
+  color: #111827;
+}
+
+.submission-info-table tr:not(:last-child) td,
+.submission-info-table tr:not(:last-child) th {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Compact detailed metrics ---------- */
+
+.scoreboard-table.compact {
+  font-size: 0.82rem;
+}
+
+.scoreboard-table.compact th {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.4rem;
+  color: #374151;
+}
+
+.scoreboard-table.compact .metric-cell {
+  padding: 0.35rem 0.35rem;
+}
+
+.scoreboard-table.compact td:first-child {
+  font-weight: 700;
+  background-color: rgba(0, 0, 0, 0.03);
+  white-space: nowrap;
+}
+
+/* ---------- Subtle section spacing ---------- */
+
+section + section {
+  margin-top: 2rem;
+}
+
+/* ---------- Form styling (Create / Edit submission) ---------- */
+
+form {
+  max-width: 980px;
+}
+
+/* Card-like fieldsets */
+fieldset {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin: 1.5rem 0;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+legend {
+  padding: 0 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #111827;
+}
+
+/* Label + input grid */
+label {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.85rem;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+
+/* --- Checkbox labels must NOT use the form grid --- */
+label.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+
+  /* hard reset of grid behaviour */
+  grid-template-columns: none;
+  grid-column: auto;
+}
+
+label.checkbox-label > input {
+  width: auto;
+}
+
+label > input,
+label > textarea {
+  width: 100%;
+}
+
+/* Inputs */
+input[type="text"],
+input[type="email"],
+input[type="url"],
+textarea {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+/* Radio groups */
+label > div {
+  grid-column: 2;
+}
+
+label input[type="radio"] {
+  margin-right: 0.4rem;
+}
+
+/* Validation text */
+label + div,
+label div div {
+  grid-column: 2;
+  font-size: 0.75rem;
+  color: #b91c1c;
+  margin-top: -0.4rem;
+}
+
+// label.checkbox-label {
+//   display: inline-flex;
+//   align-items: center;
+//   gap: 0.45rem;     /* tight spacing */
+//   grid-template-columns: unset;
+//   margin-bottom: 0.6rem;
+// }
+
+/* Buttons */
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+
+button[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ---------- Submissions list table (content-sized) ---------- */
+
+.submissions-table {
+  width: auto;
+  max-width: 100%;
+  table-layout: auto;   /* let content decide width */
+}
+
+.submissions-table th,
+.submissions-table td {
+  text-align: left;
+  padding: 0.35rem 0.6rem;
+  vertical-align: middle;
+  white-space: nowrap;  /* prevent row height blow-up */
+}
+
+.submissions-table th {
+  font-weight: 700;
+  background-color: rgba(0,0,0,0.03);
+  color: #374151;
+}
+
+/* allow name column to truncate gracefully */
+.submissions-table td:first-child {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* subtle row separators */
+.submissions-table tr:not(:last-child) td,
+.submissions-table tr:not(:last-child) th {
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+/* ---------- Action buttons ---------- */
+
+.action-buttons {
+  display: inline-flex;   /* shrink-wrap to content */
+  gap: 0.25rem;
+  flex-wrap: nowrap;
+}
+
+.action-buttons button {
+  margin: 0;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+
+/* ---------- Dataset upload rows ---------- */
+
+.dataset-uploads {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.dataset-upload-row {
+  display: grid;
+  grid-template-columns: 180px auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.03),
+    0 4px 10px rgba(0,0,0,0.03);
+}
+
+.dataset-name {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #111827;
+  white-space: nowrap;
+}
+
+/* Custom file picker */
+
+.file-picker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.file-input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-button {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  white-space: nowrap;
+}
+
+.file-name {
+  font-size: 0.75rem;
+  color: #374151;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+button {
+  align-self: flex-start;
+}

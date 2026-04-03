@@ -1,0 +1,15 @@
+
+#logo-wrapper {
+    background-color: var(--secondary);
+    color: var(--primary);
+
+    display: flex;
+    flex-direction: row;
+    gap: 2em;
+
+    img {
+        max-height: calc(var(--footer-height, 4rem) - 0.5rem); /* Adjust for padding */
+    }
+    height: var(--footer-height, 4rem);
+}
+

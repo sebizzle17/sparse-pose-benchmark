@@ -1,0 +1,12 @@
+.app-container {
+    // Main container for the app layout with header and footer positioning
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: calc(100vh);
+}
+
+.content {
+    // All the text content of the app
+    padding: 0 2em;
+}

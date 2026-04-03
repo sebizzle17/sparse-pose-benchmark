@@ -1,0 +1,39 @@
+<div class="download-page">
+  <div class="container">
+    <div class="card markdown-content" [innerHTML]="renderedHtml"></div>
+    <div class="card download-section">
+      <h2>Downloads</h2>
+
+      <div class="download-item download-row">
+        <div class="meta">
+          <strong>Benchmark package</strong>
+          <p>Dockerfile, preprocessing scripts, evaluation helpers</p>
+        </div>
+        <button (click)="downloadAuthenticated('benchmark')">
+          Download Benchmark (ZIP)
+        </button>
+      </div>
+
+      <div class="download-item download-row">
+        <div class="meta">
+          <strong>Hidden Dataset</strong>
+          <p>train.pt and test.pt</p>
+        </div>
+        <button (click)="downloadAuthenticated('hiddendataset')">
+          Download Dataset (ZIP)
+        </button>
+      </div>
+
+      <div class="download-item download-row">
+        <div class="meta">
+          <strong>Extended Hidden Dataset</strong>
+          <p>Raw sensor data (~60 GB)</p>
+        </div>
+        <button (click)="downloadAuthenticated('extendedhiddendataset')">
+          Download ext. Dataset (ZIP)
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

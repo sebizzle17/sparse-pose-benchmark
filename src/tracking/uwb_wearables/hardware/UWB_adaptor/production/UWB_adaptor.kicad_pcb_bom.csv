@@ -1,0 +1,11 @@
+﻿designator,quantity,value,pack,mpn,mount_type
+"C1, C2",2,1uF,C_0402_1005Metric,,smt
+C3,1,100nF,C_0402_1005Metric,,smt
+D1,1,RED,LED_0603_1608Metric,,smt
+DWM1,1,DWM1000,DWM1000,,smt
+"J4, J7",2,541020204,Molex_SlimStack_54102-0204_2x10_P0.50mm_Vertical,,smt
+"J5, J6",2,538850208,Molex_SlimStack_53885-0208_2x10_P0.50mm_Vertical,,smt
+"R1, R2",2,10k,R_0402_1005Metric,,smt
+R3,1,100k,R_0402_1005Metric,,smt
+R4,1,3k,R_0402_1005Metric,,smt
+U1,1,MIC5216-3.3YM5,SOT-23-5,,smt

@@ -1,0 +1,107 @@
+{
+  "name": "ROS 2 Development Container",
+  "privileged": true,
+  "remoteUser": "your_username",
+  "build": {
+      "dockerfile": "Dockerfile",
+      "args": {
+          "USERNAME": "your_username"
+      }
+  },
+  "workspaceFolder": "/home/ws",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/home/ws,type=bind",
+  "customizations": {
+      "vscode": {
+          "extensions":[
+              "ms-vscode.cpptools",
+              "ms-vscode.cpptools-themes",
+              "twxs.cmake",
+              "donjayamanne.python-extension-pack",
+              "eamodio.gitlens",
+              "ms-iot.vscode-ros"
+          ]
+      }
+  },
+  "containerEnv": {
+      "DISPLAY": "unix:0",
+      "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+      "ROS_DOMAIN_ID": "42"
+  },
+  "runArgs": [
+      "--net=host",
+      "-e", "DISPLAY=${env:DISPLAY}",
+      "--device=/dev/bus/usb:/dev/bus/usb",  // Mount USB devices
+      "--privileged"  // Grant necessary permissions
+  ],
+  "mounts": [
+     "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind,consistency=cached",
+      "source=/dev/dri,target=/dev/dri,type=bind,consistency=cached"
+         // "source=/dev/ttyACM0,target=/dev/ttyACM0,type=bind",
+         // "source=/dev/ttyACM1,target=/dev/ttyACM1,type=bind",
+         // "source=/dev/ttyACM2,target=/dev/ttyACM2,type=bind",
+         // "source=/dev/ttyACM3,target=/dev/ttyACM3,type=bind",
+         // "source=/dev/ttyACM4,target=/dev/ttyACM4,type=bind",
+         // "source=/dev/ttyACM5,target=/dev/ttyACM5,type=bind",
+         // "source=/dev/ttyACM6,target=/dev/ttyACM6,type=bind",
+         // "source=/dev/ttyACM7,target=/dev/ttyACM7,type=bind",
+         // "source=/dev/ttyACM8,target=/dev/ttyACM8,type=bind",
+         // "source=/dev/ttyACM9,target=/dev/ttyACM9,type=bind",
+         // "source=/dev/ttyACM10,target=/dev/ttyACM10,type=bind",
+         // "source=/dev/ttyACM11,target=/dev/ttyACM11,type=bind" // uncomment these if the usb ports are not recognized automatically.
+  ],
+//   "postCreateCommand": "sudo rosdep update && sudo rosdep install --from-paths src --ignore-src -y && sudo chown -R $(whoami) /home/ws/"
+"postCreateCommand": "rosdep update && rosdep install --from-paths /home/ws/src --ignore-src -y && sudo chown -R $(whoami) /home/ws/"
+}
+
+////// WINDOWS VERSION /////
+
+// {
+//   "name": "ROS 2 Development Container (Windows)",
+//   "privileged": true,
+//   "remoteUser": "rayan",
+//   "build": {
+//     "dockerfile": "Dockerfile",
+//     "args": {
+//       "USERNAME": "rayan"
+//     }
+//   },
+//   "workspaceFolder": "/home/ws",
+//   "workspaceMount": "source=${localWorkspaceFolder},target=/home/ws,type=bind,consistency=cached",
+//   "customizations": {
+//     "vscode": {
+//       "extensions": [
+//         "ms-vscode.cpptools",
+//         "ms-vscode.cpptools-themes",
+//         "twxs.cmake",
+//         "donjayamanne.python-extension-pack",
+//         "eamodio.gitlens",
+//         "ms-iot.vscode-ros"
+//       ]
+//     }
+//   },
+//   "containerEnv": {
+//     "DISPLAY": "host.docker.internal:0.0",
+//     "LIBGL_ALWAYS_INDIRECT": "1",
+//     "ROS_AUTOMATIC_DISCOVERY_RANGE": "LOCALHOST",
+//     "ROS_DOMAIN_ID": "42"
+//   },
+//   "runArgs": [
+//     "--net=host",
+//     "--add-host=host.docker.internal:host-gateway",
+//     "--privileged",
+//     "--gpus=all"
+//   ],
+//   "mounts": [
+//     "source=${localEnv:USERPROFILE}/.Xauthority,target=/home/rayan/.Xauthority,type=bind,consistency=cached",
+//     "source=${localWorkspaceFolder}/99-siplab-udev.rules,target=/etc/udev/rules.d/99-siplab-udev.rules,type=bind"
+//   ],
+//   "postCreateCommand":
+//     [
+//       "sh",
+//       "-c",
+//       "sudo service udev restart && sudo udevadm control --reload && sudo udevadm trigger",
+//       "sudo rosdep update && sudo rosdep install --from-paths /home/ws/src --ignore-src -y && sudo chown -R $(whoami) /home/ws/",
+//       "sudo apt install -y x11-apps"
+//     ],
+//     "postStartCommand": "echo 'export DISPLAY=host.docker.internal:0' >> ~/.bashrc"
+// }

@@ -1,0 +1,19 @@
+{
+    "comment": "Input file for Blender SMPL avatar generator",
+    "comment": "Beta value range: [-5SD, +5SD]",
+    "comment": "Regressor: 2 (height=1.8800m, weight=102.000kg)",
+    "gender": "female",
+    "betaRange" : 5,
+    "betas": [
+        3.235135000,
+        0.106344800,
+        0.580799600,
+        0.080094280,
+        0.087219790,
+        0.068671380,
+        0.024294500,
+        0.119885800,
+        0.014702440,
+        -0.037215800
+    ]
+}

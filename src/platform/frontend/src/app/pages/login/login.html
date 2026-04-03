@@ -1,0 +1,15 @@
+<h2>Login</h2>
+<form (ngSubmit)="login()">
+  <input [(ngModel)]="loginEmail" name="loginEmail" type="email" placeholder="Email" required>
+  <input [(ngModel)]="loginPassword" name="loginPassword" type="password" placeholder="Password" required>
+  <button type="submit">Login</button>
+</form>
+
+<h2>Register</h2>
+<p>The password needs to be at least 6 characters long.</p>
+<form (ngSubmit)="register()">
+  <input [(ngModel)]="registerEmail" name="registerEmail" type="email" placeholder="Email" required>
+  <input [(ngModel)]="registerPassword" name="registerPassword" type="password" placeholder="Password" required>
+  <input [(ngModel)]="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm Password" required>
+  <button type="submit">Register</button>
+</form>

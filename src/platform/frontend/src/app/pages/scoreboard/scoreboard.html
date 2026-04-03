@@ -1,0 +1,63 @@
+@defer (on viewport) {
+  <h1>Scoreboard</h1>
+
+  <section class="dataset-button-group">
+    <button [class.active]="selectedDataset === 'amass'" (click)="onDatasetClick('amass')">DanceDB</button>
+    <button [class.active]="selectedDataset === 'totalcapture'" (click)="onDatasetClick('totalcapture')">TotalCapture</button>
+    <button [class.active]="selectedDataset === 'uip_db'" (click)="onDatasetClick('uip_db')">UIP-DB</button>
+    <button [class.active]="selectedDataset === 'hidden'" (click)="onDatasetClick('hidden')">Hidden Dataset</button>
+    <button [class.active]="selectedDataset === 'gip'" (click)="onDatasetClick('gip')">GIP-DB</button>
+  </section>
+  <!-- <p>More details about the evaluation can be found <a routerLink="/about" routerLinkActive="active">here</a>.</p> -->
+  <table class="scoreboard-table">
+    <thead>
+      <tr class="group-header">
+        <th rowspan="2" class="method-col">Method</th>
+        <th colspan="3" class="group pose">Pose Quality</th>
+        <th colspan="5" class="group physical">Motion Quality</th>
+        <th colspan="3" class="group translation">Translation</th>
+      </tr>
+
+      <tr class="metric-header">
+        <th>Angle Error (deg)</th>
+        <th>SIP Error (deg) </th>
+        <th>Joint&nbsp;Pos. Error (cm)</th>
+
+        <th>Foot&nbsp;Penetration (%)</th>
+        <th>Foot&nbsp;Sliding (cm)</th>
+        <th>MPJVE (m/s)</th>
+        <th>Jitter (km/s^3)</th>
+        <th>Abs.&nbsp;Jitter (km/s^3)</th>
+
+        <th>Drift (m/s)</th>
+        <th>Trans.&nbsp;(2m)</th>
+        <th>Trans.&nbsp;(5m)</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (method of scores; track method.id) {
+        <tr>
+          <td class="method-name">
+            <a [routerLink]="'/submission/' + method.id">
+              {{ method.display_name }}
+            </a>
+          </td>
+
+          @for (key of metricKeys; track key) {
+            <td
+              class="metric-cell"
+              [class.col-min]="isColumnMin(key, method.resultObj[key])"
+              [ngStyle]="cellStyleFromRows(scoreRowsForHeatmap, key, method.resultObj[key], true)">
+              {{ method.resultObj[key] | number:'1.3-3' }}
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
+@placeholder { 
+	<p> Loading ... </p>
+}

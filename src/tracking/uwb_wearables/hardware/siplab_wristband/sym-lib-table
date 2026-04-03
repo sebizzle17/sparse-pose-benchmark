@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "siplab_wristband")(type "KiCad")(uri "${KIPRJMOD}/siplab_wristband.kicad_sym")(options "")(descr ""))
+)

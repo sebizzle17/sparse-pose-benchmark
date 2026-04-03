@@ -1,0 +1,21 @@
+
+<nav>
+  <div id="logo-wrapper">
+    <a routerLink="/">
+      <img src="assets/logo.jpeg" alt="Benchmark Logo" />
+    </a>
+  </div>
+  <div id="nav-links">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" >Home</a>
+    <a routerLink="/scoreboard" routerLinkActive="active">Scoreboard</a>
+    <a routerLink="/upload" routerLinkActive="active">Upload</a>
+    <a routerLink="/download" routerLinkActive="active">Download</a>
+    <a routerLink="/about" routerLinkActive="active">About</a>
+    @if (!loggedIn) {
+      <a routerLink="/login" routerLinkActive="active">Login</a>
+    } @else {
+      <a (click)="logout()" style="cursor: pointer">Log out</a>
+    }
+  </div>
+  
+</nav>
